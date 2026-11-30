@@ -75,7 +75,14 @@ section{padding:clamp(70px,9vw,120px) 0 0;position:relative}
 .open{display:inline-flex;align-items:center;gap:10px;padding:7px 15px 7px 11px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent);font-size:14px;color:var(--soft);backdrop-filter:blur(6px)}
 .open i{width:9px;height:9px;border-radius:50%;background:#2ee59d;box-shadow:0 0 0 0 rgba(46,229,157,.7);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(46,229,157,0)}100%{box-shadow:0 0 0 0 rgba(46,229,157,0)}}
-.hero h1{font-size:clamp(26px,4.6vw,64px);font-weight:700;margin-top:22px;letter-spacing:-.04em;white-space:nowrap;text-wrap:nowrap}
+.hero h1{margin-top:24px;letter-spacing:-.02em}
+.hi{display:flex;align-items:center;gap:12px;font-family:var(--font);font-size:clamp(18px,1.7vw,23px);font-weight:500;color:var(--soft);letter-spacing:0}
+.hi::before{content:"";width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--cy),var(--mg))}
+.nm{display:block;position:relative;white-space:nowrap;text-transform:uppercase;font-weight:700;line-height:.95;letter-spacing:-.015em;margin-top:12px;padding-bottom:18px;font-size:56px}
+.nm .ol{color:transparent;-webkit-text-stroke:2px var(--cy);text-stroke:2px var(--cy);margin-right:.18em}
+.nm::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--cy),var(--mg),var(--ye),var(--cy));background-size:200% 100%;animation:flow 4s linear infinite;box-shadow:0 0 18px color-mix(in srgb,var(--mg) 55%,transparent)}
+@keyframes flow{to{background-position:-200% 0}}
+::selection{background:var(--mg);color:#fff;-webkit-text-fill-color:#fff}
 .role{margin-top:16px;font-family:var(--disp);font-size:clamp(20px,2.3vw,27px);font-weight:600;min-height:1.4em}
 .role .cur{display:inline-block;width:3px;height:1em;background:var(--ye);margin-left:3px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -214,7 +221,7 @@ footer a:hover{color:var(--cy)}
 @media(max-width:480px){.stats,.edu{grid-template-columns:minmax(0,1fr)}.float{font-size:12.5px;padding:7px 10px}.term pre{font-size:12px;padding:16px}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}
-  .floor,.blob,.ring,.float,.track,.grad,.btn.main::after,.open i,.role .cur{animation:none}
+  .floor,.blob,.ring,.float,.track,.grad,.nm::after,.btn.main::after,.open i,.role .cur{animation:none}
 }
 </style>
 </head>
@@ -237,7 +244,7 @@ footer a:hover{color:var(--cy)}
   <div class="wrap">
     <div>
       <span class="open"><i></i>Open to QA Automation / SDET roles</span>
-      <h1 id="name">Hi, I'm <span class="grad">SK Niyamat Ullah</span></h1>
+      <h1 id="name"><span class="hi">Hi there, I'm</span><span class="nm" id="nm"><span class="ol">SK</span><span class="grad">Niyamat Ullah</span></span></h1>
       <div class="role" aria-live="polite"><span id="typed">QA Automation Engineer</span><span class="cur"></span></div>
       <p class="lede">I break things before your users do. I build Selenium and Playwright automation, REST API test suites and CI/CD quality gates that let teams ship faster and safer.</p>
       <div class="cta">
@@ -397,9 +404,10 @@ footer a:hover{color:var(--cy)}
 
   /* fit name on one line */
   const h1 = document.getElementById('name');
-  const fit = () => { h1.style.fontSize = ''; const max = Math.min(parseFloat(getComputedStyle(h1).fontSize) * 1.6, 78); let lo = 18, hi = max;
-    for (let k = 0; k < 14; k++) { const m = (lo + hi) / 2; h1.style.fontSize = m + 'px'; (h1.scrollWidth <= h1.parentElement.clientWidth) ? lo = m : hi = m; }
-    h1.style.fontSize = lo + 'px'; };
+  const nm = document.getElementById('nm');
+  const fit = () => { let lo = 22, hi = 96;
+    for (let k = 0; k < 14; k++) { const m = (lo + hi) / 2; nm.style.fontSize = m + 'px'; (nm.scrollWidth <= h1.clientWidth) ? lo = m : hi = m; }
+    nm.style.fontSize = lo + 'px'; };
   new ResizeObserver(fit).observe(h1.parentElement); if (document.fonts) document.fonts.ready.then(fit);
 
   /* typed role */
