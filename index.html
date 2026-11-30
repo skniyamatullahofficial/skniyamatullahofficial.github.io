@@ -10,7 +10,7 @@
 <link rel="icon" href="profile.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{const t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
 <style>
 /* VOICE: energetic, confident, modern; a QA engineer with personality.
@@ -78,18 +78,10 @@ section{padding:clamp(70px,9vw,120px) 0 0;position:relative}
 .hero h1{margin-top:24px;letter-spacing:-.02em}
 .hi{display:flex;align-items:center;gap:12px;font-family:var(--font);font-size:clamp(18px,1.7vw,23px);font-weight:500;color:var(--soft);letter-spacing:0}
 .hi::before{content:"";width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--cy),var(--mg))}
-.nm{display:block;white-space:nowrap;font-weight:700;line-height:1.05;letter-spacing:-.035em;margin-top:14px;font-size:56px}
-.w{position:relative;display:inline-block;padding-bottom:.16em;margin-right:.26em;animation:wIn .8s cubic-bezier(.2,.7,.2,1) backwards}
-.w:last-child{margin-right:0}
-.w::after{content:"";position:absolute;left:.02em;right:.02em;bottom:0;height:.075em;border-radius:1em;background:var(--b);box-shadow:0 0 14px var(--b);transform-origin:left;animation:bar .7s cubic-bezier(.2,.7,.2,1) backwards}
-.w1{color:var(--ink);--b:var(--cy);animation-delay:.1s}.w1::after{animation-delay:.6s}
-.w2{--b:var(--mg);animation-delay:.25s}.w2::after{animation-delay:.75s}
-.w3{--b:var(--ye);animation-delay:.4s}.w3::after{animation-delay:.9s}
-.w2 b,.w3 b{display:inline-block;font-weight:inherit;-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shift 5s ease-in-out infinite alternate}
-.w2 b{background-image:linear-gradient(90deg,var(--cy),var(--mg))}
-.w3 b{background-image:linear-gradient(90deg,var(--mg),var(--ye))}
-@keyframes wIn{from{opacity:0;transform:translateY(.4em)}}
-@keyframes bar{from{transform:scaleX(0)}}
+.nm{display:block;white-space:nowrap;font-family:Oswald,"Arial Narrow","Roboto Condensed",var(--disp);font-weight:600;font-size:clamp(46px,5.6vw,80px);line-height:1;letter-spacing:.005em;margin-top:12px;animation:nmIn .9s cubic-bezier(.2,.7,.2,1) backwards .1s}
+.nm .first{color:var(--ink)}
+.nm .rest{background:linear-gradient(90deg,var(--cy),var(--mg) 60%,var(--ye));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shift 6s ease-in-out infinite alternate;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--mg) 35%,transparent))}
+@keyframes nmIn{from{opacity:0;transform:translateY(.3em)}}
 ::selection{background:var(--mg);color:#fff;-webkit-text-fill-color:#fff}
 .role{margin-top:16px;font-family:var(--disp);font-size:clamp(20px,2.3vw,27px);font-weight:600;min-height:1.4em}
 .role .cur{display:inline-block;width:3px;height:1em;background:var(--ye);margin-left:3px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
@@ -228,8 +220,8 @@ footer a:hover{color:var(--cy)}
 }
 @media(max-width:480px){.stats,.edu{grid-template-columns:minmax(0,1fr)}.float{font-size:12.5px;padding:7px 10px}.term pre{font-size:12px;padding:16px}}
 @media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}.w{opacity:1;transform:none}.w::after{transform:none}.rv{opacity:1;transform:none;transition:none}
-  .floor,.blob,.ring,.float,.track,.grad,.w,.w::after,.w b,.btn.main::after,.open i,.role .cur{animation:none}
+  html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}
+  .floor,.blob,.ring,.float,.track,.grad,.nm,.nm .rest,.btn.main::after,.open i,.role .cur{animation:none}
 }
 </style>
 </head>
@@ -252,7 +244,7 @@ footer a:hover{color:var(--cy)}
   <div class="wrap">
     <div>
       <span class="open"><i></i>Open to QA Automation / SDET roles</span>
-      <h1 id="name"><span class="hi">Hi there, I'm</span><span class="nm" id="nm"><span class="w w1">Sk</span><span class="w w2"><b>Niyamat</b></span><span class="w w3"><b>Ullah</b></span></span></h1>
+      <h1 id="name"><span class="hi">Hi there, I'm</span><span class="nm" id="nm"><span class="first">Sk</span> <span class="rest">Niyamat Ullah</span></span></h1>
       <div class="role" aria-live="polite"><span id="typed">QA Automation Engineer</span><span class="cur"></span></div>
       <p class="lede">I break things before your users do. I build Selenium and Playwright automation, REST API test suites and CI/CD quality gates that let teams ship faster and safer.</p>
       <div class="cta">
@@ -413,7 +405,7 @@ footer a:hover{color:var(--cy)}
   /* fit name on one line */
   const h1 = document.getElementById('name');
   const nm = document.getElementById('nm');
-  const fit = () => { let lo = 22, hi = 96;
+  const fit = () => { nm.style.fontSize = ''; if (nm.scrollWidth <= h1.clientWidth) return; let lo = 22, hi = parseFloat(getComputedStyle(nm).fontSize);
     for (let k = 0; k < 14; k++) { const m = (lo + hi) / 2; nm.style.fontSize = m + 'px'; (nm.scrollWidth <= h1.clientWidth) ? lo = m : hi = m; }
     nm.style.fontSize = lo + 'px'; };
   new ResizeObserver(fit).observe(h1.parentElement); if (document.fonts) document.fonts.ready.then(fit);
