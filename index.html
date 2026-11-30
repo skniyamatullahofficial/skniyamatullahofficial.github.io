@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SK Niyamat Ullah · QA Automation Engineer</title>
-<meta name="description" content="SK Niyamat Ullah, QA Automation Engineer and SDET: Selenium, Playwright, REST Assured, Java, TypeScript and CI/CD.">
-<meta property="og:title" content="SK Niyamat Ullah · QA Automation Engineer">
+<title>Sk Niyamat Ullah · QA Automation Engineer</title>
+<meta name="description" content="Sk Niyamat Ullah, QA Automation Engineer and SDET: Selenium, Playwright, REST Assured, Java, TypeScript and CI/CD.">
+<meta property="og:title" content="Sk Niyamat Ullah · QA Automation Engineer">
 <meta property="og:image" content="profile.jpg">
 <link rel="icon" href="profile.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -78,10 +78,18 @@ section{padding:clamp(70px,9vw,120px) 0 0;position:relative}
 .hero h1{margin-top:24px;letter-spacing:-.02em}
 .hi{display:flex;align-items:center;gap:12px;font-family:var(--font);font-size:clamp(18px,1.7vw,23px);font-weight:500;color:var(--soft);letter-spacing:0}
 .hi::before{content:"";width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--cy),var(--mg))}
-.nm{display:block;position:relative;white-space:nowrap;text-transform:uppercase;font-weight:700;line-height:.95;letter-spacing:-.015em;margin-top:12px;padding-bottom:18px;font-size:56px}
-.nm .ol{color:transparent;-webkit-text-stroke:2px var(--cy);text-stroke:2px var(--cy);margin-right:.18em}
-.nm::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--cy),var(--mg),var(--ye),var(--cy));background-size:200% 100%;animation:flow 4s linear infinite;box-shadow:0 0 18px color-mix(in srgb,var(--mg) 55%,transparent)}
-@keyframes flow{to{background-position:-200% 0}}
+.nm{display:block;white-space:nowrap;font-weight:700;line-height:1.05;letter-spacing:-.035em;margin-top:14px;font-size:56px}
+.w{position:relative;display:inline-block;padding-bottom:.16em;margin-right:.26em;animation:wIn .8s cubic-bezier(.2,.7,.2,1) backwards}
+.w:last-child{margin-right:0}
+.w::after{content:"";position:absolute;left:.02em;right:.02em;bottom:0;height:.075em;border-radius:1em;background:var(--b);box-shadow:0 0 14px var(--b);transform-origin:left;animation:bar .7s cubic-bezier(.2,.7,.2,1) backwards}
+.w1{color:var(--ink);--b:var(--cy);animation-delay:.1s}.w1::after{animation-delay:.6s}
+.w2{--b:var(--mg);animation-delay:.25s}.w2::after{animation-delay:.75s}
+.w3{--b:var(--ye);animation-delay:.4s}.w3::after{animation-delay:.9s}
+.w2 b,.w3 b{display:inline-block;font-weight:inherit;-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shift 5s ease-in-out infinite alternate}
+.w2 b{background-image:linear-gradient(90deg,var(--cy),var(--mg))}
+.w3 b{background-image:linear-gradient(90deg,var(--mg),var(--ye))}
+@keyframes wIn{from{opacity:0;transform:translateY(.4em)}}
+@keyframes bar{from{transform:scaleX(0)}}
 ::selection{background:var(--mg);color:#fff;-webkit-text-fill-color:#fff}
 .role{margin-top:16px;font-family:var(--disp);font-size:clamp(20px,2.3vw,27px);font-weight:600;min-height:1.4em}
 .role .cur{display:inline-block;width:3px;height:1em;background:var(--ye);margin-left:3px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
@@ -220,8 +228,8 @@ footer a:hover{color:var(--cy)}
 }
 @media(max-width:480px){.stats,.edu{grid-template-columns:minmax(0,1fr)}.float{font-size:12.5px;padding:7px 10px}.term pre{font-size:12px;padding:16px}}
 @media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}
-  .floor,.blob,.ring,.float,.track,.grad,.nm::after,.btn.main::after,.open i,.role .cur{animation:none}
+  html{scroll-behavior:auto}.w{opacity:1;transform:none}.w::after{transform:none}.rv{opacity:1;transform:none;transition:none}
+  .floor,.blob,.ring,.float,.track,.grad,.w,.w::after,.w b,.btn.main::after,.open i,.role .cur{animation:none}
 }
 </style>
 </head>
@@ -244,7 +252,7 @@ footer a:hover{color:var(--cy)}
   <div class="wrap">
     <div>
       <span class="open"><i></i>Open to QA Automation / SDET roles</span>
-      <h1 id="name"><span class="hi">Hi there, I'm</span><span class="nm" id="nm"><span class="ol">SK</span><span class="grad">Niyamat Ullah</span></span></h1>
+      <h1 id="name"><span class="hi">Hi there, I'm</span><span class="nm" id="nm"><span class="w w1">Sk</span><span class="w w2"><b>Niyamat</b></span><span class="w w3"><b>Ullah</b></span></span></h1>
       <div class="role" aria-live="polite"><span id="typed">QA Automation Engineer</span><span class="cur"></span></div>
       <p class="lede">I break things before your users do. I build Selenium and Playwright automation, REST API test suites and CI/CD quality gates that let teams ship faster and safer.</p>
       <div class="cta">
@@ -257,7 +265,7 @@ footer a:hover{color:var(--cy)}
     <div class="stage" id="stage">
       <canvas id="back" aria-hidden="true"></canvas>
       <div class="ring"></div>
-      <div class="photo"><img src="profile.jpg" alt="Portrait of SK Niyamat Ullah" width="720" height="720"></div>
+      <div class="photo"><img src="profile.jpg" alt="Portrait of Sk Niyamat Ullah" width="720" height="720"></div>
       <canvas id="front" aria-hidden="true"></canvas>
       <div class="float f1"><i>✓</i>Selenium · Java</div>
       <div class="float f2"><i>▶</i>Playwright · TS</div>
@@ -378,7 +386,7 @@ footer a:hover{color:var(--cy)}
 </div></section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 SK Niyamat Ullah</span><span><a href="https://github.com/skniyamatullahofficial" target="_blank" rel="noopener">GitHub</a> · <a href="https://linkedin.com/in/skniyamatullah" target="_blank" rel="noopener">LinkedIn</a> · <a href="#top">Back to top ↑</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Sk Niyamat Ullah</span><span><a href="https://github.com/skniyamatullahofficial" target="_blank" rel="noopener">GitHub</a> · <a href="https://linkedin.com/in/skniyamatullah" target="_blank" rel="noopener">LinkedIn</a> · <a href="#top">Back to top ↑</a></span></div></footer>
 
 <script>
 {
