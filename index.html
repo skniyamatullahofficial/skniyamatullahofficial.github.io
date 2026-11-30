@@ -10,7 +10,7 @@
 <link rel="icon" href="profile.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{const t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
 <style>
 /* VOICE: energetic, confident, modern; a QA engineer with personality.
@@ -78,9 +78,12 @@ section{padding:clamp(70px,9vw,120px) 0 0;position:relative}
 .hero h1{margin-top:24px;letter-spacing:-.02em}
 .hi{display:flex;align-items:center;gap:12px;font-family:var(--font);font-size:clamp(18px,1.7vw,23px);font-weight:500;color:var(--soft);letter-spacing:0}
 .hi::before{content:"";width:44px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--cy),var(--mg))}
-.nm{display:block;white-space:nowrap;font-family:Oswald,"Arial Narrow","Roboto Condensed",var(--disp);font-weight:600;font-size:clamp(46px,5.6vw,80px);line-height:1;letter-spacing:.005em;margin-top:12px;animation:nmIn .9s cubic-bezier(.2,.7,.2,1) backwards .1s}
-.nm .first{color:var(--ink)}
-.nm .rest{background:linear-gradient(90deg,var(--cy),var(--mg) 60%,var(--ye));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shift 6s ease-in-out infinite alternate;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--mg) 35%,transparent))}
+.nm{display:block;white-space:nowrap;font-family:var(--disp);font-weight:700;font-size:clamp(42px,5vw,70px);line-height:1.05;letter-spacing:-.04em;margin-top:12px;animation:nmIn .9s cubic-bezier(.2,.7,.2,1) backwards .1s}
+.nm span{display:inline-block}
+.nm .first{color:var(--ink);margin-right:.22em}
+.nm .n2,.nm .n3{-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shift 6s ease-in-out infinite alternate}
+.nm .n2{background-image:linear-gradient(90deg,var(--cy),var(--mg));margin-right:.22em}
+.nm .n3{background-image:linear-gradient(90deg,var(--mg),var(--ye))}
 @keyframes nmIn{from{opacity:0;transform:translateY(.3em)}}
 ::selection{background:var(--mg);color:#fff;-webkit-text-fill-color:#fff}
 .role{margin-top:16px;font-family:var(--disp);font-size:clamp(20px,2.3vw,27px);font-weight:600;min-height:1.4em}
@@ -221,7 +224,7 @@ footer a:hover{color:var(--cy)}
 @media(max-width:480px){.stats,.edu{grid-template-columns:minmax(0,1fr)}.float{font-size:12.5px;padding:7px 10px}.term pre{font-size:12px;padding:16px}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}
-  .floor,.blob,.ring,.float,.track,.grad,.nm,.nm .rest,.btn.main::after,.open i,.role .cur{animation:none}
+  .floor,.blob,.ring,.float,.track,.grad,.nm,.nm .n2,.nm .n3,.btn.main::after,.open i,.role .cur{animation:none}
 }
 </style>
 </head>
@@ -244,7 +247,7 @@ footer a:hover{color:var(--cy)}
   <div class="wrap">
     <div>
       <span class="open"><i></i>Open to QA Automation / SDET roles</span>
-      <h1 id="name"><span class="hi">Hi there, I'm</span><span class="nm" id="nm"><span class="first">Sk</span> <span class="rest">Niyamat Ullah</span></span></h1>
+      <h1 id="name"><span class="hi">Hi there, I'm</span><span class="nm" id="nm"><span class="first">Sk</span><span class="n2">Niyamat</span><span class="n3">Ullah</span></span></h1>
       <div class="role" aria-live="polite"><span id="typed">QA Automation Engineer</span><span class="cur"></span></div>
       <p class="lede">I break things before your users do. I build Selenium and Playwright automation, REST API test suites and CI/CD quality gates that let teams ship faster and safer.</p>
       <div class="cta">
