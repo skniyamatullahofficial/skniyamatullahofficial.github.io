@@ -99,23 +99,34 @@ section{padding:clamp(70px,9vw,120px) 0 0;position:relative}
 .mini span{font-size:14px;color:var(--soft)}
 .mini div:nth-child(1) b{color:var(--cy)}.mini div:nth-child(2) b{color:var(--mg)}.mini div:nth-child(3) b{color:var(--ye)}
 
-.stage{position:relative;aspect-ratio:1;width:100%;max-width:540px;justify-self:center;perspective:1000px}
-#globe{position:absolute;inset:-8%;width:116%;height:116%;z-index:0;pointer-events:none}
-.hex{position:absolute;inset:19%;z-index:2;transform-style:preserve-3d;transition:transform .2s ease-out}
-.hex .frame{position:absolute;inset:0;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);background:linear-gradient(135deg,var(--cy),var(--mg) 55%,var(--ye));background-size:200% 200%;animation:hexflow 6s ease-in-out infinite alternate}
-@keyframes hexflow{to{background-position:100% 100%}}
-.hex .pic{position:absolute;inset:7px;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);overflow:hidden;background:#eee}
-.hex .pic img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04)}
-.hex .shine{position:absolute;inset:7px;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);background:linear-gradient(120deg,rgba(255,255,255,.3),transparent 38%);pointer-events:none}
-.hex .glow{position:absolute;inset:-16%;z-index:-1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--mg) 55%,transparent),color-mix(in srgb,var(--cy) 25%,transparent) 45%,transparent 68%);filter:blur(14px);opacity:var(--glow)}
-.orb{position:absolute;left:50%;top:50%;z-index:3;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:14px;background:color-mix(in srgb,var(--card) 90%,transparent);border:1px solid var(--line);backdrop-filter:blur(10px);font-weight:600;font-size:14px;white-space:nowrap;box-shadow:0 14px 30px -16px rgba(0,0,0,.7);will-change:transform,opacity}
-.orb i{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;color:#fff}
-.stamp{position:absolute;right:1%;bottom:7%;z-index:6;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:16px;background:linear-gradient(100deg,var(--cy),var(--mg));color:#fff;font-weight:700;font-family:var(--disp);box-shadow:0 18px 36px -16px var(--mg);transform:rotate(-4deg);animation:stampbob 5s ease-in-out infinite}
-.stamp small{display:block;font-family:var(--font);font-weight:600;font-size:12px;opacity:.9}
-.stamp b{font-size:24px;line-height:1}
-@keyframes stampbob{50%{transform:rotate(-4deg) translateY(-10px)}}
-@media(max-width:760px){.orb{font-size:12px;padding:7px 10px}.orb i{width:20px;height:20px}.stamp b{font-size:19px}}
-@media(prefers-reduced-motion:reduce){.hex .frame,.stamp{animation:none}}
+.stage{position:relative;aspect-ratio:1;width:100%;max-width:540px;justify-self:center;perspective:1100px}
+#radar{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.beam{position:absolute;left:50%;bottom:20%;width:60%;height:48%;transform:translateX(-50%);z-index:1;pointer-events:none;clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);background:linear-gradient(to top,color-mix(in srgb,var(--cy) 40%,transparent),transparent 85%);opacity:calc(var(--glow) + .15);filter:blur(2px);animation:beam 3s ease-in-out infinite}
+@keyframes beam{50%{opacity:calc(var(--glow) * .6)}}
+.holo{position:absolute;left:50%;top:0;width:58%;aspect-ratio:.82;margin-left:-29%;z-index:3;transform-style:preserve-3d;transition:transform .2s ease-out}
+.holo .float{position:absolute;inset:0;animation:hover 6s ease-in-out infinite}
+@keyframes hover{50%{transform:translateY(-12px)}}
+.holo .bd{position:absolute;inset:0;border-radius:28px;padding:3px;background:linear-gradient(160deg,var(--cy),var(--mg) 55%,var(--ye));box-shadow:0 30px 60px -24px color-mix(in srgb,var(--mg) 70%,transparent),0 0 50px -14px var(--cy)}
+.holo .in{position:relative;width:100%;height:100%;border-radius:25px;overflow:hidden;background:#e9e9ec}
+.holo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.holo .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 4px);mix-blend-mode:overlay;pointer-events:none}
+.holo .sheen{position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);animation:sheen2 5s ease-in-out infinite;pointer-events:none}
+@keyframes sheen2{0%{transform:translateX(-60%)}60%,100%{transform:translateX(60%)}}
+.holo .tagbar{position:absolute;left:10px;right:10px;bottom:10px;display:flex;white-space:nowrap;align-items:center;gap:8px;padding:8px 12px;border-radius:14px;background:rgba(10,10,22,.72);backdrop-filter:blur(8px);color:#eef6ff;font-size:13px;font-weight:600}
+.holo .tagbar i{width:8px;height:8px;border-radius:50%;background:#3dfc9a;box-shadow:0 0 10px #3dfc9a}
+.holo .tagbar span{margin-left:auto;color:#9ca5cc;font-weight:500;font-size:12px}
+.blip{position:absolute;left:0;top:0;z-index:4;display:flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 10px 24px -12px rgba(0,0,0,.7);pointer-events:none;will-change:transform,opacity}
+.blip b{color:#20c773;font-weight:800}
+.runcard{position:absolute;right:-7%;top:7%;z-index:5;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);backdrop-filter:blur(10px);box-shadow:0 18px 36px -18px rgba(0,0,0,.7);min-width:150px}
+.runcard small{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--soft);font-weight:600}
+.runcard small i{width:7px;height:7px;border-radius:50%;background:var(--mg);box-shadow:0 0 8px var(--mg);animation:pulse 1.6s infinite}
+.runcard b{display:block;font-family:var(--disp);font-size:26px;line-height:1.1;margin-top:4px}
+.runcard b em{font-style:normal;font-size:14px;color:var(--soft);font-weight:500}
+.runcard .bar{height:5px;border-radius:5px;background:var(--line);margin-top:8px;overflow:hidden}
+.runcard .bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--cy),var(--mg),var(--ye));transform-origin:left;animation:fillbar 4s ease-in-out infinite}
+@keyframes fillbar{0%{transform:scaleX(.1)}70%,100%{transform:scaleX(1)}}
+@media(max-width:760px){.blip{font-size:11px;padding:4px 8px}.runcard{display:none}.holo .tagbar{font-size:11.5px;padding:6px 9px;gap:6px;left:7px;right:7px;bottom:7px}.holo .tagbar span{font-size:10.5px}}
+@media(prefers-reduced-motion:reduce){.beam,.holo .float,.holo .sheen,.runcard .bar i,.runcard small i{animation:none}}
 
 /* marquee */
 .marq{border-block:1px solid var(--line);background:var(--bg2);padding:16px 0;overflow:hidden;display:grid;gap:12px}
@@ -265,15 +276,17 @@ footer a:hover{color:var(--cy)}
       <div class="mini"><div><b>2+ yrs</b><span>QA automation</span></div><div><b>100+</b><span>automated scripts</span></div><div><b>Zero</b><span>critical leaks</span></div></div>
     </div>
     <div class="stage" id="stage">
-      <canvas id="globe" aria-hidden="true"></canvas>
-      <div class="hex" id="hex">
-        <div class="glow"></div>
-        <div class="frame"></div>
-        <div class="pic"><img src="profile.jpg" alt="Portrait of Sk Niyamat Ullah" width="720" height="720"></div>
-        <div class="shine"></div>
-      </div>
-      <div id="orbs"></div>
-      <div class="stamp"><div><small>Automated scripts</small><b>100+ ✓</b></div></div>
+      <canvas id="radar" aria-hidden="true"></canvas>
+      <div class="beam" aria-hidden="true"></div>
+      <div class="holo" id="holo"><div class="float">
+        <div class="bd"><div class="in">
+          <img src="profile.jpg" alt="Portrait of Sk Niyamat Ullah" width="720" height="720">
+          <div class="scan"></div><div class="sheen"></div>
+          <div class="tagbar"><i></i>QA Engineer<span>verified ✓</span></div>
+        </div></div>
+      </div></div>
+      <div class="runcard"><small><i></i>Live test run</small><b><span id="pcount">100</span>+ <em>passed</em></b><div class="bar"><i></i></div></div>
+      <div id="blips"></div>
     </div>
   </div>
 </section>
@@ -481,46 +494,61 @@ footer a:hover{color:var(--cy)}
   const copy = document.getElementById('copy');
   copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText('skniyamatofficial@gmail.com'); copy.textContent = 'Copied ✓'; } catch (e) { copy.textContent = 'skniyamatofficial@gmail.com'; } setTimeout(() => copy.textContent = 'Copy email', 2200); });
 
-  /* ---------- hero 3D: hexagon tilt, wireframe globe, orbiting badges ---------- */
-  const stage = document.getElementById('stage'), hexEl = document.getElementById('hex'), cv = document.getElementById('globe'), ctx = cv.getContext('2d');
+  /* ---------- hero 3D: holo card over a tilted test radar ---------- */
+  const stage = document.getElementById('stage'), holo = document.getElementById('holo'), cv = document.getElementById('radar'), ctx = cv.getContext('2d');
   let col = [];
   const hx = h => { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); const n = parseInt(h, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255].join(','); };
   function readColors() { col = [hx(css('--cy')), hx(css('--mg')), hx(css('--ye'))]; }
   readColors();
-  const g = (1 + Math.sqrt(5)) / 2;
-  let V = [[-1,g,0],[1,g,0],[-1,-g,0],[1,-g,0],[0,-1,g],[0,1,g],[0,-1,-g],[0,1,-g],[g,0,-1],[g,0,1],[-g,0,-1],[-g,0,1]].map(v => { const m = Math.hypot(...v); return v.map(x => x / m); });
-  let F = [[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],[3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]];
-  const mid = {}; const mp = (a, b) => { const k = a < b ? a + '_' + b : b + '_' + a; if (mid[k] != null) return mid[k]; const v = V[a].map((x, i) => (x + V[b][i]) / 2), m = Math.hypot(...v); V.push(v.map(x => x / m)); return mid[k] = V.length - 1; };
-  F = F.flatMap(([a, b, c]) => { const ab = mp(a, b), bc = mp(b, c), ca = mp(c, a); return [[a, ab, ca], [b, bc, ab], [c, ca, bc], [ab, bc, ca]]; });
-  const ES = new Set(); F.forEach(([a, b, c]) => [[a, b], [b, c], [c, a]].forEach(([x, y]) => ES.add(x < y ? x + '_' + y : y + '_' + x)));
-  const edges = [...ES].map(k => k.split('_').map(Number));
-  const hTools = [['S','Selenium',0],['P','Playwright',1],['J','Java',2],['TS','TypeScript',0],['R','REST Assured',1],['CI','Jenkins',2]];
-  const orbs = document.getElementById('orbs');
-  orbs.innerHTML = hTools.map(([i, n, c]) => `<div class="orb"><i style="background:var(--${['cy','mg','ye'][c]});${c === 2 ? 'color:#111' : ''}">${i}</i>${n}</div>`).join('');
-  const orbEls = [...orbs.children];
-  let W = 0, H = 0, mx = 0, my = 0, tx = 0, ty = 0, vis = true;
+  const tests = [['Login',.3,.55],['Checkout',1.35,.85],['API',2.3,.6],['Search',3.3,.9],['Cart',4.2,.5],['Payment',5.25,.8]];
+  const blipsEl = document.getElementById('blips');
+  blipsEl.innerHTML = tests.map(t => `<div class="blip"><b>✓</b>${t[0]}</div>`).join('');
+  const bl = [...blipsEl.children], heat = tests.map(() => 0), seen = tests.map(() => false);
+  const pc = document.getElementById('pcount'); let passed = 100;
+  let W = 0, H = 0, mx = 0, my = 0, tx = 0, ty = 0, vis = true, last = 0, prevA = 0;
   const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
   new ResizeObserver(() => { size(); draw(performance.now()); }).observe(cv);
   new IntersectionObserver(es => vis = es[0].isIntersecting).observe(stage);
   addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; }, {passive: true});
   function draw(now) {
-    if (!W) return; const s = now / 1000;
+    if (!W) return; const s = now / 1000, dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
     mx += (tx - mx) * .06; my += (ty - my) * .06;
-    hexEl.style.transform = `rotateY(${mx * 18}deg) rotateX(${-my * 14}deg)`;
+    holo.style.transform = `rotateY(${mx * 20}deg) rotateX(${-my * 14}deg)`;
     ctx.clearRect(0, 0, W, H);
-    const ay = s * .18 + mx * .8, ax = .35 + my * .5, R = Math.min(W, H) * .43, cx = W / 2, cy = H / 2;
-    const P = V.map(([x, y, z]) => { let X = x * Math.cos(ay) - z * Math.sin(ay), Z = x * Math.sin(ay) + z * Math.cos(ay); const Y = y * Math.cos(ax) - Z * Math.sin(ax); Z = y * Math.sin(ax) + Z * Math.cos(ax); const k = 3 / (3 + Z); return [cx + X * R * k, cy + Y * R * k, Z, y]; });
-    ctx.lineWidth = 1;
-    edges.forEach(([a, b]) => { const z = (P[a][2] + P[b][2]) / 2, al = .05 + .34 * (1 - (z + 1) / 2), c = (P[a][3] + P[b][3]) / 2 > .33 ? 0 : (P[a][3] + P[b][3]) / 2 < -.33 ? 2 : 1;
-      ctx.strokeStyle = `rgba(${col[c]},${al})`; ctx.beginPath(); ctx.moveTo(P[a][0], P[a][1]); ctx.lineTo(P[b][0], P[b][1]); ctx.stroke(); });
-    P.forEach((p, i) => { const d = 1 - (p[2] + 1) / 2, c = i % 3, big = i % 5 === 0, pulse = (Math.sin(s * 2 + i) + 1) / 2, r = 1.2 + 2.2 * d * (big ? 1 + pulse : 1);
-      if (big && d > .5) { const gr = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], r * 4); gr.addColorStop(0, `rgba(${col[c]},.45)`); gr.addColorStop(1, `rgba(${col[c]},0)`); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(p[0], p[1], r * 4, 0, 6.283); ctx.fill(); }
-      ctx.fillStyle = `rgba(${col[c]},${.25 + .7 * d})`; ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 6.283); ctx.fill(); });
-    const rx = Math.min(stage.clientWidth * .41, innerWidth / 2 - 78), ry = stage.clientHeight * .16, n = orbEls.length;
-    orbEls.forEach((el, i) => { const a = i / n * Math.PI * 2 + s * (reduce ? 0 : .35), x = Math.cos(a) * rx, z = Math.sin(a), y = Math.sin(a) * ry + stage.clientHeight * .03;
-      const sc = .78 + .3 * (z + 1) / 2, front = z > 0;
-      el.style.transform = `translate(-50%,-50%) translate(${x}px,${y}px) scale(${sc})`;
-      el.style.zIndex = front ? 5 : 1; el.style.opacity = front ? 1 : .55; el.style.filter = front ? 'none' : 'blur(.6px)'; });
+    const cx = W / 2 + mx * 14, cy = H * .8, RX = W * .5, tilt = .3 + my * .06, RY = RX * tilt, spin = mx * .4;
+    const P = (a, r) => [cx + Math.cos(a + spin) * RX * r, cy + Math.sin(a + spin) * RY * r, Math.sin(a + spin)];
+    // glow floor
+    const fg = ctx.createRadialGradient(cx, cy, 0, cx, cy, RX); fg.addColorStop(0, `rgba(${col[0]},.18)`); fg.addColorStop(1, `rgba(${col[0]},0)`);
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(1, tilt); ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(0, 0, RX, 0, 6.283); ctx.fill(); ctx.restore();
+    // rings
+    [.25, .5, .75, 1].forEach((r, i) => { ctx.strokeStyle = `rgba(${col[i % 2 ? 1 : 0]},${.18 + .1 * (1 - r)})`; ctx.lineWidth = i === 3 ? 1.6 : 1; ctx.setLineDash(i === 3 ? [] : [4, 6]); ctx.beginPath(); ctx.ellipse(cx, cy, RX * r, RY * r, 0, 0, 6.283); ctx.stroke(); });
+    ctx.setLineDash([]);
+    // spokes
+    for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2, p = P(a, 1); ctx.strokeStyle = `rgba(${col[0]},.08)`; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(p[0], p[1]); ctx.stroke(); }
+    // tick marks on outer ring
+    for (let k = 0; k < 72; k++) { const a = k / 72 * Math.PI * 2, p1 = P(a, 1), p2 = P(a, k % 6 ? .97 : .93); ctx.strokeStyle = `rgba(${col[2]},${k % 6 ? .25 : .6})`; ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke(); }
+    // sweep
+    const sw = reduce ? 1.2 : (s * 1.1) % (Math.PI * 2);
+    for (let k = 0; k < 28; k++) { const a0 = sw - k * .035, a1 = a0 - .035, al = .32 * (1 - k / 28);
+      const p0 = P(a0, 1), p1 = P(a1, 1); ctx.fillStyle = `rgba(${col[0]},${al})`; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.closePath(); ctx.fill(); }
+    const tip = P(sw, 1); ctx.strokeStyle = `rgba(${col[0]},.95)`; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(tip[0], tip[1]); ctx.stroke(); ctx.lineWidth = 1;
+    // core
+    const cg = ctx.createRadialGradient(cx, cy, 0, cx, cy, 26); cg.addColorStop(0, `rgba(${col[1]},.9)`); cg.addColorStop(1, `rgba(${col[1]},0)`); ctx.fillStyle = cg; ctx.beginPath(); ctx.ellipse(cx, cy, 26, 26 * tilt * 1.6, 0, 0, 6.283); ctx.fill();
+    // blips
+    const norm = a => ((a % 6.283) + 6.283) % 6.283;
+    tests.forEach((t, i) => {
+      const d = norm(sw - t[1]);
+      if (!reduce && d < .12 && !seen[i]) { heat[i] = 1; seen[i] = true; passed++; pc.textContent = passed; }
+      if (d > .5) seen[i] = false;
+      if (!reduce) heat[i] = Math.max(0, heat[i] - dt * .28); else heat[i] = .8;
+      const p = P(t[1], t[2]), h = heat[i];
+      const g2 = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], 16); g2.addColorStop(0, `rgba(61,252,154,${.25 + .6 * h})`); g2.addColorStop(1, 'rgba(61,252,154,0)');
+      ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(p[0], p[1], 16, 0, 6.283); ctx.fill();
+      ctx.fillStyle = `rgba(61,252,154,${.5 + .5 * h})`; ctx.beginPath(); ctx.arc(p[0], p[1], 3.2, 0, 6.283); ctx.fill();
+      const el = bl[i]; el.style.opacity = (.15 + .85 * h).toFixed(3);
+      el.style.transform = `translate(${p[0]}px,${p[1] - 30 - 8 * h}px) translateX(-50%) scale(${.85 + .15 * h})`;
+      el.style.zIndex = p[2] > 0 ? 6 : 2;
+    });
   }
   size();
   if (reduce) draw(0); else { const loop = n => { if (vis && !document.hidden) draw(n); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
