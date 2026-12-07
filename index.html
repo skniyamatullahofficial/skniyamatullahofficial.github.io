@@ -161,40 +161,91 @@ section{padding:clamp(72px,9vw,112px) 0 0}
 .nv-links .nv-cv,.nv-links .nv-cv:hover{color:#fff;padding:0 18px;font-size:14.5px;background:var(--em)}
 [tabindex="-1"]:focus{outline:none}
 /* ---------- hero ---------- */
-.hero{padding-top:clamp(28px,5vw,56px)}
-.intro{grid-row:span 2;display:flex;flex-direction:column;justify-content:center;gap:var(--s5);min-height:430px;padding:clamp(24px,3.4vw,44px)}
-.hello{font-size:17px;color:var(--soft);font-weight:500}
-.hero h1{font-size:clamp(38px,5.6vw,68px);font-weight:800;letter-spacing:-.04em;white-space:nowrap;line-height:1.02;margin-top:-8px}
-.hero h1 .accent{background:linear-gradient(95deg,var(--em-t),var(--bl-t));-webkit-background-clip:text;background-clip:text;color:transparent}
-.term-line{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:clamp(14px,1.5vw,16px);color:var(--soft);flex-wrap:wrap}
-.term-line .p{color:var(--em-t)}
-.term-line .v{color:var(--ink);font-weight:600}
-.term-line .cur{display:inline-block;width:8px;height:1.1em;background:var(--bl-t);vertical-align:-3px;margin-left:2px;animation:blink 1.05s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.lede{font-size:17.5px;color:var(--soft);max-width:56ch}
-.cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hx{position:relative;padding:clamp(24px,3vw,36px) 0 0;isolation:isolate;overflow:hidden}
+.hx-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.hx-bg::before{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--ink) 16%,transparent) 1px,transparent 1.4px);background-size:22px 22px;
+  mask-image:radial-gradient(ellipse 60% 70% at 78% 40%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse 60% 70% at 78% 40%,#000 10%,transparent 70%);opacity:.55}
+.hx-code{position:absolute;margin:0;font:500 12.5px/1.9 var(--mono);color:var(--ink);opacity:.07;white-space:pre;user-select:none}
+[data-theme=light] .hx-code{opacity:.09}
+.hx-code.a{left:max(2vw,12px);bottom:30px;mask-image:linear-gradient(90deg,#000 40%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 40%,transparent)}
+.hx-code.b{right:max(2vw,12px);top:10px;text-align:left;mask-image:linear-gradient(270deg,#000 30%,transparent);-webkit-mask-image:linear-gradient(270deg,#000 30%,transparent)}
+.hx-code .k{color:var(--em-t)}.hx-code .s{color:var(--bl-t)}
+.hx-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hx-copy{display:flex;flex-direction:column;align-items:flex-start}
+.hx-avail{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 11px;border-radius:999px;border:1px solid color-mix(in srgb,var(--em) 35%,var(--border));background:color-mix(in srgb,var(--em) 9%,var(--glass));font-size:13.5px;font-weight:500;color:var(--ink);max-width:100%;transition:border-color .2s,transform .2s var(--ease)}
+.hx-avail:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--em) 60%,var(--border))}
+.hx-avail .sep{width:1px;height:14px;background:var(--border-2)}
+.hx-avail .loc{color:var(--soft);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.hx-avail .loc svg{width:14px;height:14px}
+.hx-name{margin-top:0;font-size:clamp(40px,5.4vw,66px);font-weight:800;letter-spacing:-.045em;line-height:1;white-space:nowrap}
+.hx-id{display:flex;align-items:center;gap:14px;margin-top:20px;max-width:100%}
+.hx-id .hx-name{margin-top:0;flex:1 1 auto;min-width:0}
+.hx-mini{display:none;width:56px;height:56px;border-radius:16px;object-fit:cover;object-position:50% 18%;flex:none;border:2px solid color-mix(in srgb,var(--em) 55%,transparent);box-shadow:0 8px 20px -10px var(--em)}
+@media(max-width:760px){.hx-mini{display:block}}
+.hx-role{margin-top:14px;display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;font-size:clamp(18px,1.8vw,21px);font-weight:600;color:var(--ink)}
+.hx-role .bar{width:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--em),var(--bl))}
+.hx-yrs{font:500 13px/1 var(--mono);color:var(--em-t);padding:6px 9px;border-radius:8px;background:var(--em-bg);border:1px solid color-mix(in srgb,var(--em) 25%,transparent);white-space:nowrap}
+.hx-head{text-wrap:balance;margin-top:20px;font-size:clamp(21px,2.1vw,26px);line-height:1.3;font-weight:600;letter-spacing:-.02em;color:var(--soft);max-width:31ch}
+.hx-head em{font-style:normal;color:var(--ink)}
+.hx-sum{margin-top:16px;font-size:16.5px;line-height:1.7;color:var(--soft);max-width:58ch}
+.hx-sum b{color:var(--ink);font-weight:600}
+.hx-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hx-cta .btn svg.i{width:17px;height:17px}
+.hx-social{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:16px;font-size:14.5px;color:var(--soft)}
+.hx-social a{display:inline-flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.hx-social a:hover{color:var(--ink);border-bottom-color:var(--bl-t)}
+.hx-social .i{width:17px;height:17px}
 
-.portrait{grid-row:span 2;padding:10px;display:flex;flex-direction:column;min-height:430px}
-.portrait .ph{position:relative;flex:1;border-radius:16px;overflow:hidden;background:#e8ebf0;min-height:300px}
-.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:transform .6s var(--ease)}
-.portrait:hover img{transform:scale(1.03)}
-.portrait .meta{position:absolute;left:10px;right:10px;bottom:10px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(10,16,32,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#e6edf7;border:1px solid rgba(255,255,255,.08)}
-.portrait .meta b{display:block;font-size:14.5px;font-weight:600}
-.portrait .meta span{display:block;font-size:12.5px;color:#9fb0c8}
-.portrait .meta .ok{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:600 12px/1 var(--mono);color:#34d399;background:rgba(16,185,129,.14);padding:6px 8px;border-radius:8px;white-space:nowrap}
+.hx-visual{display:flex;flex-direction:column;gap:14px}
+.hx-photo{position:relative;margin:0;border-radius:24px;padding:8px;background:var(--glass);border:1px solid var(--border);box-shadow:var(--shadow);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hx-photo .frame{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:1/.9;background:#e8ebf0}
+.hx-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .7s var(--ease)}
+.hx-photo:hover img{transform:scale(1.025)}
+.hx-photo .corner{position:absolute;width:22px;height:22px;border-color:var(--em);border-style:solid;opacity:.9}
+.hx-photo .c1{top:-1px;left:-1px;border-width:2px 0 0 2px;border-top-left-radius:24px}
+.hx-photo .c2{bottom:-1px;right:-1px;border-width:0 2px 2px 0;border-bottom-right-radius:24px;border-color:var(--bl)}
+.hx-photo figcaption{position:absolute;left:18px;right:18px;bottom:18px;display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:14px;background:rgba(10,16,32,.74);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#e6edf7;border:1px solid rgba(255,255,255,.08)}
+.hx-photo figcaption b{display:block;font-size:14.5px;font-weight:600}
+.hx-photo figcaption span{display:block;font-size:12.5px;color:#9fb0c8}
+.hx-photo figcaption .tag{margin-left:auto;background:rgba(16,185,129,.16);color:#34d399}
+.hx-stack{padding:16px 18px;border-radius:18px;background:var(--glass);border:1px solid var(--border);box-shadow:var(--shadow);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hx-stack .lbl{display:flex;justify-content:space-between;align-items:center;font:500 12.5px/1 var(--mono);color:var(--faint);margin-bottom:12px}
+.hx-stack .chips{gap:7px}
+.hx-stack .chip{padding:7px 10px}
 
-.stat{display:flex;flex-direction:column;gap:6px}
-.stat .k{font-family:var(--mono);font-size:12.5px;color:var(--faint);display:flex;align-items:center;gap:6px}
-.stat b{font-size:clamp(30px,3.4vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1}
-.stat b small{font-size:.6em;color:var(--em-t);margin-left:1px}
-.stat.blue b small{color:var(--bl-t)}
-.stat span{color:var(--soft);font-size:14.5px}
-.meter{height:4px;border-radius:4px;background:color-mix(in srgb,var(--ink) 8%,transparent);overflow:hidden;margin-top:6px}
-.meter i{display:block;height:100%;width:0;border-radius:4px;background:var(--em);transition:width 1.2s var(--ease)}
-.stat.blue .meter i{background:var(--bl)}
+.hx-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(24px,3vw,32px);border-radius:20px;background:var(--glass);border:1px solid var(--border);box-shadow:var(--shadow);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden}
+.hx-stat{padding:20px 22px;border-left:1px solid var(--border);transition:background-color .25s}
+.hx-stat:first-child{border-left:0}
+.hx-stat:hover{background:color-mix(in srgb,var(--em) 6%,transparent)}
+.hx-stat b{display:block;font-size:clamp(28px,3vw,38px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.hx-stat b small{font-size:.58em;margin-left:1px;color:var(--em-t)}
+.hx-stat:nth-child(even) b small{color:var(--bl-t)}
+.hx-stat span{display:block;margin-top:8px;font-size:14px;color:var(--soft);line-height:1.4}
+.hx-src{display:flex;align-items:center;gap:8px;margin-top:10px;font:500 12px/1.4 var(--mono);color:var(--faint)}
+.hx-src svg{width:14px;height:14px;color:var(--em-t)}
 
-.stackcard{display:flex;align-items:center;gap:var(--s5);flex-wrap:wrap}
-.stackcard .lbl{font-family:var(--mono);font-size:13px;color:var(--faint);white-space:nowrap}
+@media(max-width:1024px){
+  .hx-grid{grid-template-columns:minmax(0,1fr)}
+  .hx-visual{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:end}
+  .hx-head{max-width:30ch}
+}
+@media(max-width:760px){
+  .hx-visual{grid-template-columns:minmax(0,1fr)}
+  .hx-photo .frame{aspect-ratio:1/.95}
+  .hx-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hx-stat:nth-child(3){border-left:0}
+  .hx-stat:nth-child(n+3){border-top:1px solid var(--border)}
+  .hx-code.b{display:none}
+}
+@media(max-width:560px){
+  .hx-avail{font-size:12.5px;gap:8px}
+  .hx-cta{width:100%}
+  .hx-cta .btn{flex:1 1 auto}
+  .hx-cta .btn.pri{flex:1 1 100%}
+  .hx-stat{padding:16px}
+  .hx-photo figcaption{left:14px;right:14px;bottom:14px}
+}
+@media(max-width:400px){.hx-avail .sep,.hx-avail .loc{display:none}}
 
 /* ---------- about ---------- */
 .about-main p{color:var(--soft);font-size:16.5px;margin-top:var(--s3)}
@@ -280,20 +331,12 @@ footer a:hover{color:var(--ink)}
 /* ---------- responsive ---------- */
 @media(max-width:1024px){
   .c8,.c7,.c6,.c5{grid-column:span 12}
-  .c4.portrait{grid-column:span 12}
   .c3{grid-column:span 6}
   .c4{grid-column:span 6}
-  .intro,.portrait{grid-row:auto;min-height:0}
-  .portrait .ph{min-height:0;aspect-ratio:4/3.4}
   .exp{grid-template-columns:minmax(0,1fr)}
   .role{position:relative;top:auto}
   .proj{grid-template-columns:minmax(0,1fr)}
   .contact{grid-template-columns:minmax(0,1fr)}
-  .hero .bento{grid-template-areas:none}
-}
-@media(min-width:641px) and (max-width:1024px){
-  .portrait{display:grid;grid-template-columns:minmax(0,1fr)}
-  .portrait .ph{aspect-ratio:4/3}
 }
 @media(max-width:1180px){.nv-name{display:none}}
 @media(max-width:960px){
@@ -313,16 +356,11 @@ footer a:hover{color:var(--ink)}
 @media(max-width:560px){.nv-act .nv-cv{display:none}}
 @media(max-width:640px){
   .c3,.c4{grid-column:span 12}
-  .bento .c3.stat{grid-column:span 6}
   .wins{gap:8px}.win{padding:10px}.win b{font-size:19px}.win span{font-size:12px;line-height:1.35;display:block}
-  .intro .cta .btn:not(.icon-only){flex:1 1 100%}
-  .intro .cta .btn.icon-only{flex:1}
   .facts li{grid-template-columns:96px minmax(0,1fr)}
   .term pre{font-size:12px;padding:14px}
   .term{min-height:340px}
-  .portrait .ph{aspect-ratio:1/1.05}
 }
-@media(max-width:380px){.bento .c3.stat{grid-column:span 12}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -388,37 +426,71 @@ footer a:hover{color:var(--ink)}
 
 <main id="main">
 <!-- HERO -->
-<section class="hero" id="top" aria-label="Introduction"><div class="wrap">
-  <div class="bento">
-    <div class="card intro c8 rv">
-      <span class="pill" style="width:max-content;max-width:100%"><span class="dot"></span>Open to QA Automation / SDET roles</span>
-      <p class="hello">Hi there, I'm</p>
-      <h1 id="name">Sk <span class="accent">Niyamat Ullah</span></h1>
-      <div class="term-line" aria-live="polite"><span class="p">~/role $</span><span class="v"><span id="typed">QA Automation Engineer</span><span class="cur" aria-hidden="true"></span></span></div>
-      <p class="lede">I break things before your users do. I build Selenium and Playwright automation, REST API test suites and CI/CD quality gates that let teams ship faster and safer.</p>
-      <div class="cta">
-        <a class="btn pri" href="#work">View my work <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn" href="SK_Niyamat_Ullah_QA_Automation_Engineer_Resume.pdf" target="_blank" rel="noopener"><svg class="i"><use href="#i-download"/></svg>Download resume</a>
-        <a class="btn icon-only" href="https://github.com/skniyamatullahofficial" target="_blank" rel="noopener" aria-label="GitHub"><svg class="i"><use href="#i-github"/></svg></a>
-        <a class="btn icon-only" href="https://linkedin.com/in/skniyamatullah" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="i"><use href="#i-linkedin"/></svg></a>
-      </div>
-    </div>
+<section class="hx" id="top" aria-labelledby="name">
+  <div class="hx-bg" aria-hidden="true">
+<pre class="hx-code b"><span class="k">@Test</span>(groups = <span class="s">"regression"</span>)
+<span class="k">public void</span> guestCheckout() {
+  home.search(<span class="s">"headphones"</span>);
+  cart.addFirstItem();
+  checkout.payAsGuest(testData);
+  Assert.assertTrue(order.isConfirmed());
+}
 
-    <div class="card portrait c4 hover rv">
-      <div class="ph">
-        <img src="profile.jpg" alt="Portrait of Sk Niyamat Ullah" width="720" height="720">
-        <div class="meta"><div><b>Sk Niyamat Ullah</b><span>QA Automation Engineer</span></div><span class="ok">✓ verified</span></div>
-      </div>
-    </div>
-
-    <div class="card stat c3 hover rv"><span class="k"><svg class="i" style="width:14px;height:14px"><use href="#i-briefcase"/></svg>experience</span><b data-n="2" data-s="+ yrs">2<small>+ yrs</small></b><span>hands-on QA automation</span></div>
-    <div class="card stat blue c3 hover rv"><span class="k"><svg class="i" style="width:14px;height:14px"><use href="#i-code"/></svg>scripts</span><b data-n="100" data-s="+">100<small>+</small></b><span>automated test scripts</span></div>
-    <div class="card stat c3 hover rv"><span class="k"><svg class="i" style="width:14px;height:14px"><use href="#i-gauge"/></svg>coverage</span><b data-n="80" data-s="%+">80<small>%+</small></b><span>functional automation coverage</span></div>
-    <div class="card stat blue c3 hover rv"><span class="k"><svg class="i" style="width:14px;height:14px"><use href="#i-ci"/></svg>feedback</span><b data-n="50" data-s="%">50<small>%</small></b><span>faster build feedback in Jenkins</span></div>
-
-    <div class="card stackcard c12 rv"><span class="lbl">// daily stack</span><div class="chips" id="stack"></div></div>
+given().spec(api)
+  .when().get(<span class="s">"/orders/{id}"</span>, id)
+  .then().statusCode(<span class="k">200</span>)
+  .body(matchesJsonSchema(<span class="s">"order.json"</span>));</pre>
+<pre class="hx-code a"><span class="k">test</span>(<span class="s">'user can log in'</span>, <span class="k">async</span> ({ page }) =&gt; {
+  <span class="k">await</span> page.getByRole(<span class="s">'button'</span>, { name: <span class="s">'Sign in'</span> }).click();
+  <span class="k">await</span> expect(page).toHaveURL(<span class="s">/dashboard/</span>);
+});
+<span class="k">✓</span> 6 passed (4.8s)</pre>
   </div>
-</div></section>
+
+  <div class="wrap hx-grid">
+    <div class="hx-copy">
+      <a class="hx-avail rv" href="#contact" aria-label="Available for QA Automation and SDET roles, based in Noida, India. Go to contact."><span class="dot" aria-hidden="true"></span>Available for QA Automation &amp; SDET roles<span class="sep" aria-hidden="true"></span><span class="loc"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Noida, India</span></a>
+      <div class="hx-id rv"><img class="hx-mini" src="profile.jpg" alt="" width="64" height="64" aria-hidden="true"><h1 class="hx-name" id="name">Sk Niyamat Ullah</h1></div>
+      <p class="hx-role rv"><span class="bar" aria-hidden="true"></span>QA Automation Engineer<span class="hx-yrs">2+ years experience</span></p>
+      <p class="hx-head rv">I build reliable test automation that helps teams <em>ship quality software with confidence.</em></p>
+      <p class="hx-sum rv">QA Automation Engineer with 2+ years of hands-on experience building <b>Selenium (Java)</b> and <b>Playwright (TypeScript)</b> frameworks, <b>REST API</b> test suites and <b>Jenkins</b> CI pipelines for Travel &amp; Hospitality and eCommerce products. I combine sharp manual testing with maintainable automation to cut regression effort and catch defects before release.</p>
+      <div class="hx-cta rv">
+        <a class="btn pri" href="SK_Niyamat_Ullah_QA_Automation_Engineer_Resume.pdf" download><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Download Resume</a>
+        <a class="btn" href="#work">View Projects <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn" href="#contact"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Contact Me</a>
+      </div>
+      <div class="hx-social rv">
+        <a href="https://github.com/skniyamatullahofficial" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>github.com/skniyamatullahofficial</a>
+        <a href="https://linkedin.com/in/skniyamatullah" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-linkedin"/></svg>linkedin.com/in/skniyamatullah</a>
+      </div>
+    </div>
+
+    <div class="hx-visual">
+      <figure class="hx-photo rv">
+        <span class="corner c1" aria-hidden="true"></span><span class="corner c2" aria-hidden="true"></span>
+        <div class="frame"><img src="profile.jpg" alt="Sk Niyamat Ullah, QA Automation Engineer" width="720" height="720" fetchpriority="high"></div>
+        <figcaption><div><b>Sk Niyamat Ullah</b><span>QA Automation Engineer · Xapotech Systems</span></div><span class="tag">2024–2026</span></figcaption>
+      </figure>
+      <div class="hx-stack rv">
+        <div class="lbl"><span>// primary stack</span><span>8 tools</span></div>
+        <ul class="chips" role="list" style="list-style:none;margin:0;padding:0">
+          <li class="chip"><i></i>Selenium WebDriver</li><li class="chip b"><i></i>Playwright</li><li class="chip"><i></i>Java</li><li class="chip b"><i></i>TypeScript</li>
+          <li class="chip"><i></i>REST Assured</li><li class="chip b"><i></i>Postman</li><li class="chip"><i></i>TestNG</li><li class="chip b"><i></i>Jenkins</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="hx-stats rv" role="list" aria-label="Verified achievements">
+      <div class="hx-stat" role="listitem"><b data-n="100">100<small>+</small></b><span>automated test scripts built</span></div>
+      <div class="hx-stat" role="listitem"><b data-n="80">80<small>%+</small></b><span>functional test coverage</span></div>
+      <div class="hx-stat" role="listitem"><b data-n="40">40<small>%</small></b><span>less manual regression effort</span></div>
+      <div class="hx-stat" role="listitem"><b data-n="50">50<small>%</small></b><span>faster CI build feedback</span></div>
+    </div>
+    <p class="hx-src rv"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Results from client projects delivered at Xapotech Systems (01/2024 – 03/2026)</p>
+  </div>
+</section>
 
 <!-- ABOUT -->
 <section id="about"><div class="wrap">
@@ -635,22 +707,9 @@ footer a:hover{color:var(--ink)}
 
   /* keep name on one line */
   const h1 = $('name');
-  const fit = () => { h1.style.fontSize = ''; const w = h1.parentElement.clientWidth - 2; if (h1.scrollWidth <= w) return; let lo = 22, hi = parseFloat(getComputedStyle(h1).fontSize);
+  const fit = () => { h1.style.fontSize = ''; const w = h1.clientWidth - 1; if (h1.scrollWidth <= w) return; let lo = 22, hi = parseFloat(getComputedStyle(h1).fontSize);
     for (let k = 0; k < 12; k++) { const m = (lo + hi) / 2; h1.style.fontSize = m + 'px'; (h1.scrollWidth <= w) ? lo = m : hi = m; } h1.style.fontSize = lo + 'px'; };
   new ResizeObserver(fit).observe(h1.parentElement); if (document.fonts) document.fonts.ready.then(fit);
-
-  /* typed role */
-  const roles = ['QA Automation Engineer','SDET','Selenium + Java','Playwright + TypeScript','API testing · REST Assured'];
-  const typed = $('typed');
-  if (!reduce) { let r = 0, c = roles[0].length, del = true;
-    const step = () => { const w = roles[r]; c += del ? -1 : 1; typed.textContent = w.slice(0, c);
-      let t = del ? 32 : 65; if (!del && c === w.length) { del = true; t = 2000; } else if (del && c === 0) { del = false; r = (r + 1) % roles.length; t = 260; }
-      setTimeout(step, t); };
-    setTimeout(step, 2400); }
-
-  /* stack chips */
-  const stack = [['Selenium WebDriver',0],['Playwright',1],['Java',0],['TypeScript',1],['REST Assured',0],['Postman',1],['TestNG',0],['Cucumber BDD',1],['Jenkins',0],['GitHub Actions',1],['Maven',0],['JIRA',1],['SQL',0]];
-  $('stack').innerHTML = stack.map(([t, b]) => `<span class="chip${b ? ' b' : ''}"><i></i>${t}</span>`).join('');
 
   /* skills */
   const skills = [
