@@ -351,7 +351,53 @@ ul.ticks.b li::before{background:var(--bl-bg) url("data:image/svg+xml,%3Csvg xml
 .win span{font-size:13px;color:var(--soft)}
 
 /* ---------- skills ---------- */
-.skill h3{margin-bottom:var(--s4)}
+.sk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:-12px 0 20px}
+.sk-filter{display:inline-flex;padding:4px;gap:2px;border-radius:12px;border:1px solid var(--border);background:var(--glass);backdrop-filter:blur(10px)}
+.sk-filter button{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:0;border-radius:9px;background:none;color:var(--soft);font:500 13.5px/1 var(--font);cursor:pointer;transition:background-color .2s,color .2s}
+.sk-filter button:hover{color:var(--ink)}
+.sk-filter button[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.sk-filter .n{font:500 11.5px/1 var(--mono);color:var(--faint)}
+.sk-hint{font:500 12.5px/1.4 var(--mono);color:var(--faint)}
+.lg-pro,.lg-learn{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.lg-pro{background:var(--em);box-shadow:0 0 0 3px var(--em-bg)}
+.lg-learn{border:2px solid var(--bl-t);background:transparent}
+.sk-card{display:flex;flex-direction:column}
+.sk-h{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}
+.sk-h .icon{margin:0;flex:none}
+.sk-h h3{font-size:17.5px}
+.sk-h p{font-size:13.5px;color:var(--soft);margin-top:2px}
+.sk-h .cnt{font:500 12px/1 var(--mono);color:var(--faint);white-space:nowrap}
+.sk-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+.sk-t{position:relative;display:flex;align-items:center;gap:10px;min-height:52px;padding:9px 10px;border-radius:12px;border:1px solid var(--border);background:color-mix(in srgb,var(--ink) 2.5%,transparent);color:var(--ink);font:600 14px/1.2 var(--font);text-align:left;cursor:pointer;
+  transition:transform .2s var(--ease),border-color .2s,background-color .2s,opacity .25s}
+.sk-t:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--c,var(--em)) 55%,var(--border));background:color-mix(in srgb,var(--c,var(--em)) 8%,transparent)}
+.sk-t[aria-expanded=true]{border-color:color-mix(in srgb,var(--c,var(--em)) 70%,transparent);background:color-mix(in srgb,var(--c,var(--em)) 12%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--c,var(--em)) 14%,transparent)}
+.sk-t .st{position:absolute;top:7px;right:7px}
+.sk-t.dim{opacity:.32}
+.sk-t.dim:hover{opacity:.7}
+.lgo{width:30px;height:30px;flex:none;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 26%,transparent);color:var(--c)}
+.lgo img{width:17px;height:17px;display:block}
+.lgo svg{width:16px;height:16px}
+.lgo b{font:800 11px/1 var(--mono);letter-spacing:-.02em}
+.sk-d{margin-top:12px;border-radius:14px;border:1px solid color-mix(in srgb,var(--c,var(--em)) 35%,var(--border));background:color-mix(in srgb,var(--c,var(--em)) 6%,var(--glass-2));padding:16px;animation:skIn .28s var(--ease)}
+@keyframes skIn{from{opacity:0;transform:translateY(-6px)}}
+.sk-d[hidden]{display:none}
+.sk-dh{display:flex;align-items:center;gap:10px}
+.sk-dh h4{font-size:16px;font-weight:700}
+.sk-dh .x{margin-left:auto;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;border:1px solid var(--border);background:var(--glass-2);color:var(--soft);cursor:pointer}
+.sk-dh .x:hover{color:var(--ink);border-color:var(--border-2)}
+.sk-dh .x svg{width:15px;height:15px}
+.badge{display:inline-flex;align-items:center;gap:6px;font:500 11.5px/1 var(--mono);padding:5px 8px;border-radius:7px;white-space:nowrap}
+.badge.pro{background:var(--em-bg);color:var(--em-t)}
+.badge.learn{background:var(--bl-bg);color:var(--bl-t)}
+.sk-d p{margin-top:10px;font-size:14.5px;color:var(--soft);line-height:1.6}
+.sk-d .used{margin-top:12px;font:500 12px/1 var(--mono);color:var(--faint)}
+.sk-d ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sk-d li a{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border-radius:10px;border:1px solid var(--border);background:var(--glass-2);font-size:13.5px;transition:border-color .2s,transform .2s var(--ease)}
+.sk-d li a:hover{border-color:color-mix(in srgb,var(--bl) 50%,var(--border));transform:translateY(-1px)}
+.sk-d li a small{font:500 11.5px/1 var(--mono);color:var(--faint)}
+.sk-d li.none{font-size:13.5px;color:var(--faint)}
+@media(max-width:640px){.sk-dh{flex-wrap:wrap}.sk-dh .x{order:2}.sk-dh .badge{order:3;margin-left:40px}.sk-filter .lng,.sk-h .cnt{display:none}.sk-d li a{flex-wrap:wrap;row-gap:4px}.sk-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.sk-bar{margin-top:-8px}.sk-filter{width:100%}.sk-filter button{flex:1;justify-content:center;padding:9px 6px;font-size:12.5px}.sk-hint{display:none}}
 
 /* ---------- project ---------- */
 .proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:0;padding:0}
@@ -462,6 +508,13 @@ footer a:hover{color:var(--ink)}
   <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7V5z"/></symbol>
   <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M12 14l4-4"/><path d="M3.5 18a9 9 0 1 1 17 0"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13"/><path d="M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></symbol>
+  <symbol id="i-report" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 17v-3M12 17v-6M15 17v-4"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 4.8a3.2 3.2 0 0 1 0 6.4M18 14.8c1.9.7 3 2.6 3 5.2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 </svg>
 
 <header class="nv" id="nav">
@@ -693,8 +746,16 @@ given().spec(api)
 
 <!-- SKILLS -->
 <section id="skills"><div class="wrap">
-  <div class="shead rv"><div><div class="eyebrow">skills</div><h2>My testing toolkit</h2></div><p>The tools I use every day to design, automate, run and report on tests.</p></div>
-  <div class="bento" id="sk"></div>
+  <div class="shead rv"><div><div class="eyebrow">skills</div><h2>Technical skills</h2></div><p>Select any tool to see what I use it for and the projects where I have applied it.</p></div>
+  <div class="sk-bar rv">
+    <div class="sk-filter" role="group" aria-label="Filter skills by experience">
+      <button type="button" data-f="all" aria-pressed="true">All <span class="n" id="n-all"></span></button>
+      <button type="button" data-f="pro" aria-pressed="false"><span class="lg-pro" aria-hidden="true"></span>Professional <span class="n" id="n-pro"></span></button>
+      <button type="button" data-f="learn" aria-pressed="false"><span class="lg-learn" aria-hidden="true"></span><span class="lng">Self-project / </span>learning <span class="n" id="n-learn"></span></button>
+    </div>
+    <span class="sk-hint">● used at Xapotech &nbsp; ○ self-driven / learning</span>
+  </div>
+  <div class="bento" id="skgrid"></div>
 </div></section>
 
 <!-- PROJECTS -->
@@ -840,17 +901,102 @@ given().spec(api)
     for (let k = 0; k < 12; k++) { const m = (lo + hi) / 2; h1.style.fontSize = m + 'px'; (h1.scrollWidth <= w) ? lo = m : hi = m; } h1.style.fontSize = lo + 'px'; };
   new ResizeObserver(fit).observe(h1.parentElement); if (document.fonts) document.fonts.ready.then(fit);
 
-  /* skills */
-  const skills = [
-    ['ui','Automation tools',['Selenium WebDriver','Playwright'],'c4',0],
-    ['code','Languages',['Java','JavaScript','TypeScript','SQL'],'c4',1],
-    ['api','API testing',['REST Assured','Postman','Swagger UI','API Automation'],'c4',0],
-    ['layers','Frameworks',['TestNG','Cucumber BDD','Page Object Model','Data Driven','Hybrid'],'c6',1],
-    ['ci','CI/CD & build',['Jenkins','GitHub Actions','Maven','Continuous Testing'],'c6',0],
-    ['git','Tools & process',['Git','GitHub','JIRA','Bug Tracking','Defect Lifecycle'],'c5',1],
-    ['check','Testing practices',['Functional','Regression','Exploratory','Smoke','Sanity','End-to-End','Integration','Agile Scrum','SDLC','STLC'],'c7',0]
+  /* skills: interactive bento */
+  const P = {
+    rfd: ['Rail Food Delivery', 'Xapotech · Travel & Hospitality', '#experience'],
+    blu: ['Bluerich', 'Xapotech · eCommerce', '#experience'],
+    pw:  ['Playwright Framework', 'Self-driven project', '#work']
+  };
+  const si = (slug, hex) => ({t: 'si', slug, hex});
+  const mg = (txt, hex) => ({t: 'mg', txt, hex});
+  const sy = (id, hex) => ({t: 'sy', id, hex});
+  const CATS = [
+    {id: 'ui', name: 'UI Automation', tag: 'Browser and test-runner tooling', icon: 'ui', col: 'c7', tools: [
+      ['Selenium', si('selenium', '43B02A'), 'pro', 'Browser automation with WebDriver and Java. I built and maintained 100+ scripts covering ordering, checkout, payment and tracking journeys.', ['rfd','blu']],
+      ['Playwright', mg('Pw', '2EAD33'), 'learn', 'End-to-end testing with auto-waiting locators, fixtures, network mocking via page.route() and the trace viewer for flaky tests.', ['pw']],
+      ['TestNG', mg('NG', 'E8613C'), 'pro', 'Test runner I use to group, prioritise and data-drive Selenium suites for regression and smoke runs.', ['rfd','blu']],
+      ['Cucumber', si('cucumber', '23D96C'), 'learn', 'BDD scenarios written in Gherkin so tests read like business requirements. Part of my framework toolkit, not yet used on a client project.', []]
+    ]},
+    {id: 'lang', name: 'Programming', tag: 'Languages I write tests in', icon: 'code', col: 'c5', tools: [
+      ['Java', si('openjdk', 'ED8B00'), 'pro', 'My primary automation language: Selenium page objects, TestNG suites and REST Assured API tests.', ['rfd','blu']],
+      ['TypeScript', si('typescript', '3178C6'), 'learn', 'Typed page objects, fixtures and specs in my Playwright framework.', ['pw']],
+      ['JavaScript', si('javascript', 'E2B800'), 'learn', 'The runtime foundation behind TypeScript and Playwright test code.', ['pw']]
+    ]},
+    {id: 'api', name: 'API Testing', tag: 'Service-level validation', icon: 'api', col: 'c5', tools: [
+      ['REST Assured', mg('RA', '5B8DEF'), 'pro', 'Java API automation validating status codes, response bodies and JSON schemas.', ['rfd','blu']],
+      ['Postman', si('postman', 'FF6C37'), 'pro', 'Exploring and verifying endpoints with collections before automating them.', ['rfd','blu']],
+      ['Swagger', si('swagger', '6BBF2A'), 'pro', 'API contracts used as the source of truth for schema compliance checks.', ['rfd']]
+    ]},
+    {id: 'db', name: 'Database Testing', tag: 'Data integrity checks', icon: 'db', col: 'c3', tools: [
+      ['SQL', sy('db', '3BA3D6'), 'pro', 'Queries that confirm UI and API actions store the right data, keeping results consistent end to end.', ['blu']]
+    ]},
+    {id: 'ci', name: 'CI/CD & Version Control', tag: 'Tests on every build', icon: 'ci', col: 'c4', tools: [
+      ['Jenkins', si('jenkins', 'D24939'), 'pro', 'Pipelines that run regression and smoke suites on every build, cutting feedback time by 50%.', ['rfd','blu']],
+      ['Maven', si('apachemaven', 'C71A36'), 'pro', 'Build and dependency management for Java, Selenium and TestNG projects.', ['rfd','blu']],
+      ['Git', si('git', 'F05032'), 'pro', 'Version control for test code: branches, commits and history.', ['pw']],
+      ['GitHub Actions', si('githubactions', '2088FF'), 'learn', 'Headless Playwright runs on each push, publishing the HTML report.', ['pw']]
+    ]},
+    {id: 'manual', name: 'Manual Testing', tag: 'Product understanding first', icon: 'search', col: 'c5', tools: [
+      ['Functional', sy('check', '10B981'), 'pro', 'Verifying each feature against its requirements before release.', ['rfd','blu']],
+      ['Regression', sy('ci', '10B981'), 'pro', 'Re-testing existing flows after every change; automation cut this manual effort by 40%.', ['rfd','blu']],
+      ['Smoke', sy('bolt', '10B981'), 'pro', 'Fast checks that a new build is stable enough to test further.', ['rfd']],
+      ['Sanity', sy('shield', '10B981'), 'pro', 'Focused checks after small fixes, sustaining a 95%+ sanity pass rate.', ['blu']],
+      ['Exploratory', sy('search', '10B981'), 'pro', 'Unscripted testing to uncover edge cases that scripted tests miss.', ['blu']],
+      ['JIRA', si('jira', '2684FF'), 'pro', 'Logging, tracking and closing defects across the full defect lifecycle.', ['rfd']]
+    ]},
+    {id: 'rep', name: 'Reporting', tag: 'Results people can read', icon: 'report', col: 'c3', tools: [
+      ['Playwright HTML Report', mg('PR', '2EAD33'), 'learn', 'Built-in report I use with the trace viewer to debug failing and flaky tests.', ['pw']],
+      ['Extent Reports', mg('ER', '5B8DEF'), 'learn', 'HTML reports with logs and screenshots for Selenium and TestNG runs.', []]
+    ]},
+    {id: 'meth', name: 'Methodologies', tag: 'How I work with teams', icon: 'users', col: 'c4', tools: [
+      ['Agile', sy('ci', '3B82F6'), 'pro', 'Iterative delivery with testing built into every sprint.', ['rfd','blu']],
+      ['Scrum', sy('users', '3B82F6'), 'pro', 'Sprint planning, stand-ups and reviews as part of the delivery team.', ['rfd','blu']],
+      ['SDLC', sy('layers', '3B82F6'), 'pro', 'Testing aligned with each phase of the development lifecycle.', ['rfd']],
+      ['STLC', sy('list', '3B82F6'), 'pro', 'Structured testing from planning and design through execution and closure.', ['blu']]
+    ]}
   ];
-  $('sk').innerHTML = skills.map(([i, h, t, c, b]) => `<div class="card skill ${c} hover rv"><div class="icon${b ? ' b' : ''}"><svg class="i"><use href="#i-${i}"/></svg></div><h3>${h}</h3><div class="chips">${t.map(x => `<span class="chip${b ? ' b' : ''}"><i></i>${x}</span>`).join('')}</div></div>`).join('');
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const logo = ic => {
+    const c = '#' + ic.hex;
+    if (ic.t === 'si') return `<span class="lgo" style="--c:${c}"><img src="https://cdn.simpleicons.org/${ic.slug}/${ic.hex}" alt="" width="17" height="17" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:this.dataset.f}))" data-f="${esc(ic.slug.slice(0,2).toUpperCase())}"></span>`;
+    if (ic.t === 'mg') return `<span class="lgo" style="--c:${c}"><b>${esc(ic.txt)}</b></span>`;
+    return `<span class="lgo" style="--c:${c}"><svg class="i"><use href="#i-${ic.id}"/></svg></span>`;
+  };
+  const counts = {all: 0, pro: 0, learn: 0};
+  $('skgrid').innerHTML = CATS.map(cat => `
+    <article class="card sk-card ${cat.col} hover rv" aria-labelledby="skh-${cat.id}">
+      <header class="sk-h"><span class="icon"><svg class="i"><use href="#i-${cat.icon}"/></svg></span><div><h3 id="skh-${cat.id}">${esc(cat.name)}</h3><p>${esc(cat.tag)} <span class="cnt">· ${cat.tools.length} ${cat.tools.length > 1 ? 'tools' : 'tool'}</span></p></div></header>
+      <div class="sk-tools">${cat.tools.map((t, i) => { counts.all++; counts[t[2]]++; return `
+        <button type="button" class="sk-t" data-cat="${cat.id}" data-i="${i}" data-st="${t[2]}" aria-expanded="false" aria-controls="skd-${cat.id}" style="--c:#${t[1].hex}">
+          ${logo(t[1])}<span>${esc(t[0])}</span><span class="st ${t[2] === 'pro' ? 'lg-pro' : 'lg-learn'}" aria-label="${t[2] === 'pro' ? 'Professional experience' : 'Self-project or learning'}"></span>
+        </button>`; }).join('')}
+      </div>
+      <div class="sk-d" id="skd-${cat.id}" role="region" aria-live="polite" hidden></div>
+    </article>`).join('');
+  ['all','pro','learn'].forEach(k => $('n-' + k).textContent = counts[k]);
+
+  const grid = $('skgrid');
+  const closeAll = except => grid.querySelectorAll('.sk-t[aria-expanded=true]').forEach(b => { if (b !== except) { b.setAttribute('aria-expanded', 'false'); const d = $('skd-' + b.dataset.cat); if (d && (!except || except.dataset.cat !== b.dataset.cat)) d.hidden = true; } });
+  const show = btn => {
+    const cat = CATS.find(c => c.id === btn.dataset.cat), t = cat.tools[+btn.dataset.i], d = $('skd-' + cat.id);
+    if (btn.getAttribute('aria-expanded') === 'true') { btn.setAttribute('aria-expanded', 'false'); d.hidden = true; return; }
+    closeAll(btn);
+    btn.setAttribute('aria-expanded', 'true');
+    const pro = t[2] === 'pro';
+    d.style.setProperty('--c', '#' + t[1].hex);
+    d.innerHTML = `<div class="sk-dh">${logo(t[1])}<h4>${esc(t[0])}</h4><span class="badge ${pro ? 'pro' : 'learn'}"><span class="${pro ? 'lg-pro' : 'lg-learn'}" aria-hidden="true"></span>${pro ? 'Professional · Xapotech' : 'Self-project / learning'}</span><button type="button" class="x" aria-label="Close ${esc(t[0])} details"><svg class="i"><use href="#i-x"/></svg></button></div>
+      <p>${esc(t[3])}</p>
+      <div class="used">// used in</div>
+      <ul>${t[4].length ? t[4].map(k => `<li><a href="${P[k][2]}">${esc(P[k][0])}<small>${esc(P[k][1])}</small></a></li>`).join('') : '<li class="none">No client or personal project listed yet</li>'}</ul>`;
+    d.hidden = false;
+    d.querySelector('.x').addEventListener('click', () => { btn.setAttribute('aria-expanded', 'false'); d.hidden = true; btn.focus(); });
+  };
+  grid.addEventListener('click', e => { const b = e.target.closest('.sk-t'); if (b) show(b); });
+  grid.addEventListener('keydown', e => { if (e.key === 'Escape') { const open = grid.querySelector('.sk-t[aria-expanded=true]'); if (open) { closeAll(); open.focus(); } } });
+  document.querySelectorAll('.sk-filter button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.sk-filter button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    const f = b.dataset.f; grid.querySelectorAll('.sk-t').forEach(t => t.classList.toggle('dim', f !== 'all' && t.dataset.st !== f));
+  }));
 
   /* reveal, counters, meters */
   const count = el => { const to = +el.dataset.n, suf = el.querySelector('small').outerHTML; if (reduce) return; const t0 = performance.now();
