@@ -248,8 +248,76 @@ section{padding:clamp(72px,9vw,112px) 0 0}
 @media(max-width:400px){.hx-avail .sep,.hx-avail .loc{display:none}}
 
 /* ---------- about ---------- */
-.about-main p{color:var(--soft);font-size:16.5px;margin-top:var(--s3)}
-.about-main h3{font-size:clamp(21px,2.2vw,26px);line-height:1.25;font-weight:700}
+.ab .card h3{font-size:18px}
+.ab-k{display:flex;align-items:center;gap:8px;font:500 12.5px/1 var(--mono);color:var(--faint);margin-bottom:14px}
+.ab-k .icon{width:30px;height:30px;border-radius:9px;margin:0}
+.ab-k .icon svg{width:15px;height:15px}
+.ab-intro{display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.ab-intro h3{font-size:clamp(22px,2.3vw,28px)!important;line-height:1.22;font-weight:700;letter-spacing:-.025em;max-width:26ch}
+.ab-intro h3 em{font-style:normal;background:linear-gradient(95deg,var(--em-t),var(--bl-t));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ab-intro p{color:var(--soft);font-size:16px;max-width:62ch}
+.ab-intro p b{color:var(--ink);font-weight:600}
+.ab-kpis{display:flex;flex-wrap:wrap;gap:8px}
+.ab-kpis span{font:500 12.5px/1 var(--mono);padding:7px 10px;border-radius:8px;border:1px solid var(--border);background:color-mix(in srgb,var(--ink) 3%,transparent);color:var(--soft)}
+.ab-kpis b{color:var(--ink);font-weight:600}
+.ab-id{display:flex;flex-direction:column;gap:14px}
+.ab-id .who{display:flex;align-items:center;gap:12px}
+.ab-id .who img{width:52px;height:52px;border-radius:14px;object-fit:cover;object-position:50% 18%;border:1px solid var(--border-2)}
+.ab-id .who b{display:block;font-size:16px}
+.ab-id .who span{display:block;font-size:13.5px;color:var(--soft)}
+.ab-id dl{margin:0;display:grid;gap:0}
+.ab-id dl div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--border);font-size:14.5px}
+.ab-id dt{font:500 12.5px/1.6 var(--mono);color:var(--faint)}
+.ab-id dd{margin:0;font-weight:600}
+.ab-id .avail{display:inline-flex;align-items:center;gap:7px;color:var(--em-t)}
+.ab-id .btn{min-height:40px;font-size:14px;width:100%}
+.ab-journey{grid-row:span 2}
+.ab-tl{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:13px}
+.ab-tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;border-radius:2px;background:linear-gradient(var(--border-2),var(--em) 70%,var(--em))}
+.ab-tl li{position:relative;padding-left:28px}
+.ab-tl li::before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--border-2)}
+.ab-tl li.work::before{border-color:var(--bl)}
+.ab-tl li.now::before{border-color:var(--em);background:var(--em);box-shadow:0 0 0 4px var(--em-bg)}
+.ab-tl .when{font:500 12.5px/1 var(--mono);color:var(--bl-t)}
+.ab-tl li.now .when{color:var(--em-t)}
+.ab-tl b{display:block;margin-top:5px;font-size:15px;line-height:1.3}
+.ab-tl span{display:block;font-size:13.5px;color:var(--soft);margin-top:1px;line-height:1.45}
+.ab-split{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.ab-split>div{padding-right:18px}
+.ab-split>div+div{padding:0 0 0 18px;border-left:1px solid var(--border)}
+.ab-split h4{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+.ab-split h4 i{width:8px;height:8px;border-radius:2px;background:var(--em)}
+.ab-split div+div h4 i{background:var(--bl)}
+.ab-split ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px;font-size:14.5px;color:var(--soft)}
+.ab-split li::before{content:"›";color:var(--faint);margin-right:7px;font-family:var(--mono)}
+.ab-layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;flex:1}
+.ab-layer{padding:14px;border-radius:14px;border:1px solid var(--border);background:color-mix(in srgb,var(--ink) 2.5%,transparent);transition:border-color .2s}
+.ab-layer:hover{border-color:color-mix(in srgb,var(--bl) 45%,var(--border))}
+.ab-layer .t{display:flex;align-items:center;justify-content:space-between;font:600 13px/1 var(--mono);color:var(--ink)}
+.ab-layer .t span{font-weight:500;color:var(--em-t)}
+.ab-layer p{margin-top:8px;font-size:13.5px;color:var(--soft);line-height:1.5}
+.ab-layer .tools{margin-top:10px;font:500 12px/1.5 var(--mono);color:var(--bl-t)}
+.ab-pipe{display:flex;align-items:center;gap:0;margin:2px 0 14px}
+.ab-pipe span{flex:1;text-align:center;font:500 11.5px/1 var(--mono);padding:8px 4px;border-radius:8px;border:1px solid var(--border);background:color-mix(in srgb,var(--ink) 3%,transparent);color:var(--soft);white-space:nowrap}
+.ab-pipe span.on{border-color:color-mix(in srgb,var(--em) 45%,transparent);color:var(--em-t);background:var(--em-bg)}
+.ab-pipe i{flex:0 0 10px;height:1px;background:var(--border-2)}
+.ab-p{font-size:14.5px;color:var(--soft)}
+.ab-p b{color:var(--ink);font-weight:600}
+.ab-dom{display:grid;gap:10px}
+.ab-dom div{padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:color-mix(in srgb,var(--ink) 2.5%,transparent)}
+.ab-dom b{display:block;font-size:15px}
+.ab-dom small{display:block;font:500 11.5px/1 var(--mono);color:var(--bl-t);margin-bottom:6px}
+.ab-dom span{display:block;margin-top:4px;font-size:13.5px;color:var(--soft)}
+.ab-str{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.ab-str li b{display:block;font-size:15px}
+.ab-str li span{display:block;font-size:13.5px;color:var(--soft);margin-top:2px}
+.ab-goal{background:linear-gradient(135deg,color-mix(in srgb,var(--em) 10%,var(--glass)),color-mix(in srgb,var(--bl) 10%,var(--glass)));border-color:color-mix(in srgb,var(--em) 28%,var(--border))}
+.ab-goal p{font-size:16px;line-height:1.6;color:var(--ink)}
+.ab-goal ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ab-goal li{font:500 12.5px/1 var(--mono);padding:7px 10px;border-radius:8px;background:var(--glass-2);border:1px solid var(--border);color:var(--soft)}
+@media(max-width:1024px){.ab-journey{grid-row:auto}.ab .c4.ab-id{grid-column:span 12}}
+@media(max-width:760px){.ab-layers{grid-template-columns:minmax(0,1fr)}.ab-split{grid-template-columns:minmax(0,1fr)}.ab-split>div+div{border-left:0;border-top:1px solid var(--border);padding:16px 0 0;margin-top:16px}.ab-split>div{padding-right:0}}
+@media(max-width:520px){.ab-str{grid-template-columns:minmax(0,1fr)}.ab-pipe span{font-size:10.5px;padding:7px 2px}}
 .facts{list-style:none;margin:0;padding:0;display:grid}
 .facts li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--border);font-size:15px}
 .facts li:first-child{padding-top:0}.facts li:last-child{border:0;padding-bottom:0}
@@ -493,32 +561,95 @@ given().spec(api)
 </section>
 
 <!-- ABOUT -->
-<section id="about"><div class="wrap">
-  <div class="shead rv"><div><div class="eyebrow">about</div><h2>Quality you can measure</h2></div><p>2+ years automating web and API testing for Travel &amp; Hospitality and eCommerce products inside Agile Scrum teams.</p></div>
+<section id="about" class="ab"><div class="wrap">
+  <div class="shead rv"><div><div class="eyebrow">about</div><h2>Quality-first automation engineer</h2></div><p>2+ years testing and automating web and API products for Travel &amp; Hospitality and eCommerce teams.</p></div>
   <div class="bento">
-    <div class="card about-main c7 hover rv">
-      <h3>I test like a user, then automate like an engineer.</h3>
-      <p>From test strategy and frameworks to API suites, Jenkins pipelines and defect triage, I build quality into every stage of delivery. I care about fast feedback, readable tests and zero surprises in production, with a <b>95%+ sanity pass rate</b> and <b>zero critical defect leakage</b> across releases.</p>
+
+    <div class="card ab-intro c8 hover rv">
+      <div>
+        <div class="ab-k"><span class="icon"><svg class="i"><use href="#i-check"/></svg></span>profile</div>
+        <h3>I explore a product like a user, then <em>automate what matters most.</em></h3>
+      </div>
+      <p>At Xapotech Systems I tested two client products end to end, automated their critical journeys with <b>100+ Selenium scripts</b> and <b>REST Assured</b> API suites, and wired them into <b>Jenkins</b> so every build is checked before release. On Rail Food Delivery that meant 80%+ functional coverage, 40% less manual regression and zero critical defect leakage.</p>
+      <div class="ab-kpis"><span><b>2+</b> years in QA</span><span><b>2</b> client products</span><span><b>UI · API · DB</b> testing</span><span><b>Agile</b> Scrum teams</span></div>
     </div>
-    <div class="card c5 hover rv">
-      <ul class="facts">
-        <li><span>role</span><b>QA Automation Engineer · SDET</b></li>
-        <li><span>experience</span><b>2+ years</b></li>
-        <li><span>domains</span><b>Travel &amp; Hospitality, eCommerce</b></li>
-        <li><span>location</span><b>Noida, India</b></li>
-        <li><span>status</span><b class="open">Open to new roles</b></li>
+
+    <aside class="card ab-id c4 hover rv" aria-label="Personal information">
+      <div class="who"><img src="profile.jpg" alt="" width="52" height="52" loading="lazy"><div><b>Sk Niyamat Ullah</b><span>QA Automation Engineer</span></div></div>
+      <dl>
+        <div><dt>location</dt><dd>Noida, India</dd></div>
+        <div><dt>experience</dt><dd>2+ years</dd></div>
+        <div><dt>last role</dt><dd>Xapotech Systems</dd></div>
+        <div><dt>status</dt><dd><span class="avail"><span class="dot" aria-hidden="true"></span>Open to QA / SDET roles</span></dd></div>
+      </dl>
+      <a class="btn" href="#contact"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Get in touch</a>
+    </aside>
+
+    <div class="card ab-journey c4 hover rv">
+      <div class="ab-k"><span class="icon b"><svg class="i"><use href="#i-briefcase"/></svg></span>professional journey</div>
+      <ol class="ab-tl">
+        <li><span class="when">2017 – 2020</span><b>B.Com</b><span>SVM Autonomous College</span></li>
+        <li><span class="when">2022 – 2024</span><b>MBA</b><span>Amity University, Noida</span></li>
+        <li class="work"><span class="when">01/2024 – 03/2026</span><b>QA Automation Engineer</b><span>Xapotech Systems · two client products</span></li>
+        <li class="work"><span class="when">self-driven</span><b>Playwright framework</b><span>Built from scratch, CI on GitHub Actions</span></li>
+        <li class="now"><span class="when">now</span><b>Open to QA Automation / SDET roles</b></li>
+      </ol>
+    </div>
+
+    <div class="card c8 hover rv">
+      <div class="ab-k"><span class="icon"><svg class="i"><use href="#i-search"/></svg></span>manual + automation testing</div>
+      <div class="ab-split">
+        <div><h4><i></i>Manual</h4><ul><li>Functional, regression, smoke and sanity</li><li>Exploratory and end-to-end user journeys</li><li>Test plans, test cases and test strategy</li><li>Defect lifecycle tracking in JIRA</li></ul></div>
+        <div><h4><i></i>Automation</h4><ul><li>Selenium WebDriver with Java and TestNG</li><li>Playwright with TypeScript</li><li>100+ scripts maintained, 80%+ coverage</li><li>Suites run on every Jenkins build</li></ul></div>
+      </div>
+    </div>
+
+    <div class="card c8 hover rv">
+      <div class="ab-k"><span class="icon b"><svg class="i"><use href="#i-layers"/></svg></span>ui · api · database testing</div>
+      <div class="ab-layers">
+        <div class="ab-layer"><div class="t">UI<span>✓</span></div><p>Ordering, checkout, payment and tracking flows tested end to end.</p><div class="tools">Selenium · Playwright</div></div>
+        <div class="ab-layer"><div class="t">API<span>✓</span></div><p>Status, response and schema checks against Swagger contracts.</p><div class="tools">REST Assured · Postman</div></div>
+        <div class="ab-layer"><div class="t">Database<span>✓</span></div><p>SQL validation to confirm data integrity behind every flow.</p><div class="tools">SQL</div></div>
+      </div>
+    </div>
+
+    <div class="card c4 hover rv">
+      <div class="ab-k"><span class="icon"><svg class="i"><use href="#i-code"/></svg></span>framework development</div>
+      <p class="ab-p">Architected a <b>POM-based Hybrid framework</b> for reuse across suites, and built reusable data-driven components that cut test creation time by <b>30%</b>.</p>
+      <div class="chips" style="margin-top:14px"><span class="chip"><i></i>Page Object Model</span><span class="chip"><i></i>Data Driven</span><span class="chip b"><i></i>Cucumber BDD</span><span class="chip b"><i></i>Fixtures</span></div>
+    </div>
+
+    <div class="card c4 hover rv">
+      <div class="ab-k"><span class="icon b"><svg class="i"><use href="#i-ci"/></svg></span>agile + ci/cd</div>
+      <div class="ab-pipe" aria-label="CI pipeline: commit, build, test, report"><span>commit</span><i></i><span>build</span><i></i><span class="on">test</span><i></i><span>report</span></div>
+      <p class="ab-p">Worked in <b>Agile Scrum</b> sprints following SDLC and STLC. Jenkins pipelines cut build feedback time by <b>50%</b>.</p>
+      <div class="chips" style="margin-top:14px"><span class="chip"><i></i>Jenkins</span><span class="chip b"><i></i>GitHub Actions</span><span class="chip"><i></i>Maven</span><span class="chip b"><i></i>Git</span></div>
+    </div>
+
+    <div class="card c4 hover rv">
+      <div class="ab-k"><span class="icon"><svg class="i"><use href="#i-briefcase"/></svg></span>industry domains</div>
+      <div class="ab-dom">
+        <div><small>client · Rail Food Delivery</small><b>Travel &amp; Hospitality</b><span>Food ordering, payments, delivery scheduling and order tracking.</span></div>
+        <div><small>client · Bluerich</small><b>eCommerce</b><span>Registration, search, cart, checkout and payment journeys.</span></div>
+      </div>
+    </div>
+
+    <div class="card c7 hover rv">
+      <div class="ab-k"><span class="icon b"><svg class="i"><use href="#i-gauge"/></svg></span>strengths</div>
+      <ul class="ab-str">
+        <li><b>User-first test design</b><span>I test the paths customers actually take.</span></li>
+        <li><b>Maintainable automation</b><span>Readable, reusable tests that stay green.</span></li>
+        <li><b>Clear defect reporting</b><span>Reproducible bugs developers can act on fast.</span></li>
+        <li><b>Business awareness</b><span>An MBA helps me test against real business risk.</span></li>
       </ul>
     </div>
-    <div class="card c6 hover rv">
-      <div class="icon"><svg class="i"><use href="#i-search"/></svg></div>
-      <h3>Manual testing</h3><p class="sub">Understanding the product like a user before automating it.</p>
-      <ul class="ticks"><li>Functional, regression, smoke and sanity testing</li><li>Exploratory and end-to-end user journeys</li><li>Test plans, test cases and test strategy</li><li>Defect lifecycle management in JIRA</li></ul>
+
+    <div class="card ab-goal c5 hover rv">
+      <div class="ab-k"><span class="icon"><svg class="i"><use href="#i-play"/></svg></span>career objective</div>
+      <p>To join a product team as a QA Automation Engineer or SDET where I can own UI and API automation, strengthen CI quality gates, and grow towards test architecture.</p>
+      <ul><li>QA Automation Engineer</li><li>SDET</li><li>2–3 yrs level</li></ul>
     </div>
-    <div class="card c6 hover rv">
-      <div class="icon b"><svg class="i"><use href="#i-bot"/></svg></div>
-      <h3>Automation testing</h3><p class="sub">Fast, maintainable suites that run on every single build.</p>
-      <ul class="ticks b"><li>Selenium + Java + TestNG, Playwright + TypeScript</li><li>POM, Data Driven, Hybrid and Cucumber BDD frameworks</li><li>REST API automation with REST Assured and Postman</li><li>Jenkins and GitHub Actions continuous testing</li></ul>
-    </div>
+
   </div>
 </div></section>
 
